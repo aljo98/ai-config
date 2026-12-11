@@ -1,0 +1,21 @@
+<Window x:Class="AiConfig.App.Dialogs.PermissionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodaj pravilo dovoljenja" Width="620" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="13" ShowInTaskbar="False">
+    <StackPanel Margin="16">
+        <TextBlock Text="Datoteka:" Margin="0,0,0,2" />
+        <ComboBox x:Name="FileBox" Margin="0,0,0,10" />
+        <TextBlock Text="Vrsta:" Margin="0,0,0,2" />
+        <ComboBox x:Name="KindBox" Margin="0,0,0,10" />
+        <TextBlock Text="Pravilo:" Margin="0,0,0,2" />
+        <TextBox x:Name="RuleBox" Padding="4,3" FontFamily="Cascadia Mono, Consolas" />
+        <TextBlock Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"
+                   Text="Primeri: Bash(npm test:*) · Read(./docs/**) · WebFetch(domain:docs.example.com) · mcp__sql-anywhere__schema_describe_table · Edit. deny ima prednost pred ask in allow." />
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource Bad}" TextWrapping="Wrap" Margin="0,8,0,0" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Predogled…" IsDefault="True" Click="Ok_Click" />
+            <Button Content="Prekliči" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

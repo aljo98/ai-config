@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>AiConfig.App</RootNamespace>
+    <AssemblyName>AiConfig</AssemblyName>
+    <Product>AI Config</Product>
+    <Version>1.1.0</Version>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+    <Company>AiConfig contributors</Company>
+    <Copyright>Copyright (c) AiConfig contributors</Copyright>
+    <Description>Upravljanje MCP strežnikov, SQL Anywhere baz, skillov, agentov in nastavitev Claude Code / ChatGPT / VS Code / Antigravity / Grok.</Description>
+  </PropertyGroup>
+
+  <!-- Izdaja: en .exe z vgrajenim .NET (uporabnik ne potrebuje nameščenega runtima). -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\assets\app.ico" Link="app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AiConfig.Core\AiConfig.Core.csproj" />
+  </ItemGroup>
+
+</Project>

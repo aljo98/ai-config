@@ -1,0 +1,26 @@
+<Window x:Class="AiConfig.App.Dialogs.BackupsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Varnostne kopije" Width="900" Height="520" MinWidth="560" MinHeight="300"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="13" ShowInTaskbar="False">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" x:Name="RootText" Foreground="{StaticResource Muted}" Margin="0,0,0,8" TextWrapping="Wrap" />
+        <DataGrid Grid.Row="1" x:Name="Grid">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Čas" Binding="{Binding Time, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="Auto" />
+                <DataGridTextColumn Header="Cilj" Binding="{Binding TargetId}" Width="Auto" />
+                <DataGridTextColumn Header="Izvirna datoteka" Binding="{Binding OriginalPath}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Obnovi izbrano…" Click="Restore_Click" />
+            <Button Content="Odpri mapo" Click="Open_Click" />
+            <Button Content="Zapri" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</Window>

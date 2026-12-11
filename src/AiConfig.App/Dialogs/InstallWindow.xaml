@@ -1,0 +1,23 @@
+<Window x:Class="AiConfig.App.Dialogs.InstallWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Namesti" Width="620" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="13" ShowInTaskbar="False">
+    <StackPanel Margin="16">
+        <TextBlock x:Name="SourceText" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,10" />
+        <TextBlock Text="Cilj:" Margin="0,0,0,2" />
+        <ComboBox x:Name="TargetBox" SelectionChanged="Target_Changed" Margin="0,0,0,10" />
+        <TextBlock Text="Ime v cilju:" Margin="0,0,0,2" />
+        <TextBox x:Name="NameBox" Padding="4,3" Margin="0,0,0,10" />
+        <TextBlock Text="Način:" Margin="0,0,0,2" />
+        <RadioButton x:Name="CopyRadio" Content="Kopija – samostojna kopija (lahko jo urejaš ločeno)" IsChecked="True" Margin="0,2" />
+        <RadioButton x:Name="LinkRadio" Content="Povezava (junction) – vedno enaka izvirniku, brez kopiranja" Margin="0,2" />
+        <TextBlock x:Name="LinkHint" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="20,0,0,0"
+                   Text="Samo za mape skillov. Primerno za skille iz repozitorija, ki jih želiš imeti globalno." />
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource Bad}" TextWrapping="Wrap" Margin="0,8,0,0" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Predogled…" IsDefault="True" Click="Ok_Click" />
+            <Button Content="Prekliči" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

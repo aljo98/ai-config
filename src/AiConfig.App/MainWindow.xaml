@@ -1,0 +1,151 @@
+<Window x:Class="AiConfig.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:AiConfig.App.ViewModels"
+        xmlns:views="clr-namespace:AiConfig.App.Views"
+        Title="{Binding Title}" Icon="app.ico" Width="1280" Height="820" MinWidth="900" MinHeight="560"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13">
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <TabControl Margin="8" Padding="0">
+        <!-- ============ MCP ============ -->
+        <TabItem Header="  MCP strežniki  " DataContext="{Binding Mcp}">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Orodna vrstica -->
+                <DockPanel Grid.Row="0" Margin="0,0,0,10" LastChildFill="True">
+                    <TextBlock DockPanel.Dock="Left" Text="Projektna mapa:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <Button DockPanel.Dock="Right" Content="Varnostne kopije…" Command="{Binding BackupsCommand}" />
+                    <Button DockPanel.Dock="Right" Content="Nov strežnik…" Command="{Binding NewCommand}" />
+                    <Button DockPanel.Dock="Right" Content="Testiraj vse" Command="{Binding TestAllCommand}" Margin="4,0,16,0"
+                            ToolTip="initialize + tools/list za vse strežnike (nepotrjene projektne datoteke se preskočijo)" />
+                    <Button DockPanel.Dock="Right" Content="Osveži" Command="{Binding RefreshCommand}" />
+                    <Button DockPanel.Dock="Right" Content="Prebrskaj…" Command="{Binding BrowseCommand}" />
+                    <TextBox Text="{Binding ProjectDir, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" Padding="4,3"
+                             ToolTip="Lokalni cilji: .mcp.json, .vscode/mcp.json in ~/.claude.json projects[mapa]">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding RefreshCommand}" />
+                        </TextBox.InputBindings>
+                    </TextBox>
+                </DockPanel>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="5*" MinWidth="380" />
+                        <ColumnDefinition Width="6" />
+                        <ColumnDefinition Width="6*" MinWidth="380" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Seznam strežnikov -->
+                    <DockPanel Grid.Column="0">
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                            <TextBlock Text="Strežniki" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <TextBox Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Padding="4,2" ToolTip="Filter po imenu ali cilju" />
+                        </DockPanel>
+                        <DataGrid ItemsSource="{Binding Servers}" SelectedItem="{Binding SelectedServer}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Ime" Binding="{Binding Name}" Width="2*" FontWeight="SemiBold" />
+                                <DataGridTextColumn Header="Tip" Binding="{Binding Transport}" Width="Auto" />
+                                <DataGridTextColumn Header="Kje" Binding="{Binding Where}" Width="3*" />
+                                <DataGridTextColumn Header="" Binding="{Binding DiffMark}" Width="Auto">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource Warn}" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+
+                    <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent" />
+
+                    <!-- Podrobnosti -->
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="2*" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="3*" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Style="{StaticResource SectionTitle}" Text="{Binding SelectedServer.Name, StringFormat=Definicije: {0}}" />
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding Occurrences}" SelectedItem="{Binding SelectedOccurrence}" MaxHeight="150">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Cilj" Binding="{Binding TargetName}" Width="Auto" />
+                                <DataGridTextColumn Header="Tip" Binding="{Binding Transport}" Width="Auto" />
+                                <DataGridTextColumn Header="Test" Binding="{Binding TestStatus}" Width="Auto" />
+                                <DataGridTextColumn Header="Datoteka" Binding="{Binding FilePath}" Width="*" Foreground="{StaticResource Muted}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <StackPanel Grid.Row="2" Margin="0,6,0,0">
+                            <WrapPanel>
+                                <Button Content="Uredi…" Command="{Binding EditCommand}" Margin="0,0,4,0" />
+                                <Button Content="Kopiraj v…" Command="{Binding CopyCommand}" Margin="0,0,4,0" />
+                                <Button Content="Odstrani" Command="{Binding RemoveCommand}" Margin="0,0,4,0" />
+                                <Button Content="Premakni skrivnosti…" Command="{Binding MoveSecretsCommand}" Margin="0,0,4,0"
+                                        ToolTip="Skrivnosti iz .mcp.json / .vscode/mcp.json v Credential Manager + uporabniško spremenljivko; v datoteki ostane ${…}" />
+                            </WrapPanel>
+                            <TextBlock Text="{Binding DiffText}" Foreground="{StaticResource Warn}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                        </StackPanel>
+                        <TextBox Grid.Row="3" Style="{StaticResource Mono}" Margin="0,6,0,0" Text="{Binding SelectedOccurrence.MaskedJson, Mode=OneWay}" />
+
+                        <DockPanel Grid.Row="4" Margin="0,8,0,6">
+                            <Button DockPanel.Dock="Right" Content="Testiraj povezavo" Command="{Binding TestCommand}" />
+                            <TextBlock Text="Rezultat testa" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <TextBox Grid.Row="5" Style="{StaticResource Mono}" Text="{Binding TestOutput, Mode=OneWay}" />
+                    </Grid>
+                </Grid>
+
+                <!-- Cilji -->
+                <Expander Grid.Row="2" Header="Konfiguracijski cilji" IsExpanded="True" Margin="0,10,0,0">
+                    <DataGrid ItemsSource="{Binding Targets}" Margin="0,6,0,0" MaxHeight="170">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Cilj" Binding="{Binding Name}" Width="Auto" />
+                            <DataGridTextColumn Header="Obseg" Binding="{Binding Scope}" Width="Auto" />
+                            <DataGridTextColumn Header="Stanje" Binding="{Binding Status}" Width="Auto">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsError}" Value="True">
+                                                <Setter Property="Foreground" Value="{StaticResource Bad}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Datoteka" Binding="{Binding Path}" Width="*" Foreground="{StaticResource Muted}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Expander>
+
+                <TextBlock Grid.Row="3" Text="{Binding StatusText}" Foreground="{StaticResource Muted}" Margin="0,8,0,0" />
+            </Grid>
+        </TabItem>
+
+        <!-- ============ Kasnejše faze ============ -->
+        <TabItem Header="  SQL Anywhere baze  ">
+            <views:SqlTabView DataContext="{Binding Sql}" />
+        </TabItem>
+        <TabItem Header="  Skilli  ">
+            <views:LibraryTabView DataContext="{Binding Skills}" />
+        </TabItem>
+        <TabItem Header="  Agenti  ">
+            <views:LibraryTabView DataContext="{Binding Agents}" />
+        </TabItem>
+        <TabItem Header="  Nastavitve in hooki  ">
+            <views:SettingsTabView DataContext="{Binding Settings}" />
+        </TabItem>
+    </TabControl>
+</Window>
